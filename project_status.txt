@@ -1,0 +1,165 @@
+Mini-MAPPO 当前状态说明
+截至日期：2026-04-15
+
+一、当前已经完成的任务
+
+1. 项目骨架与目录
+- 已完成完整项目目录搭建，包括 algorithms、envs、models、runners、utils、configs、docs、report、outputs。
+- 已建立主入口与工具脚本：main.py、train.py、evaluate.py、run_experiments.py。
+- 已建立 README.md、docs/HANDOFF.md、notes.txt、report/project_report.md、project_status.txt。
+
+2. 环境与接口封装
+- 已锁定主环境为 simple_spread_v3 风格的协作离散动作环境。
+- 已完成 envs/multiagent_env.py 的统一封装。
+- 已统一 reset()、step(actions)、get_obs()、get_state() 等接口。
+- 已固定关键属性：num_agents、obs_dim、state_dim、action_dim、episode_limit。
+
+3. baseline 算法主线
+- 已完成共享 actor + MLP 结构。
+- 已完成 IPPO baseline。
+- 已完成 MAPPO baseline。
+- 已完成 PPO 核心逻辑：GAE、clip objective、value loss、entropy、advantage normalization。
+
+4. 增强版算法主线
+- 已新增 MAPPO+。
+- 已完成正交初始化支持。
+- 已完成线性学习率退火支持。
+- 已完成 value normalization 支持。
+- 已完成 checkpoint 对 value_norm_state 的保存与加载。
+
+5. 训练与评估闭环
+- 已完成 rollout buffer。
+- 已完成 [T, N, ...] 多智能体张量约定。
+- 已完成 train.py 训练主线。
+- 已完成 evaluate.py 独立评估脚本。
+- 已完成 utils/plot.py 曲线绘制。
+- 已完成单次训练日志、checkpoint、曲线输出。
+
+6. 实验自动化
+- 已完成 run_experiments.py。
+- 已支持三算法统一实验：ippo / mappo / mappo_plus。
+- 已支持输出：
+  - summary.csv
+  - aggregate_summary.csv
+  - episode_return_compare.png
+  - final_eval_compare.png
+
+7. 已完成的实验
+- v1：IPPO vs MAPPO，50 updates + 2 seeds
+- v2：IPPO vs MAPPO，100 updates + 2 seeds
+- v3：IPPO vs MAPPO，100 updates + 5 seeds
+- v4：IPPO vs MAPPO，200 updates + 3 seeds
+- v5：IPPO vs MAPPO，200 updates + 5 seeds
+- pilot：MAPPO vs MAPPO+，100 updates + 2 seeds
+- 主实验：IPPO vs MAPPO vs MAPPO+，300 updates + 5 seeds
+
+8. 当前主实验结果
+- IPPO 平均最终评估回报约 -29.88
+- MAPPO 平均最终评估回报约 -27.47
+- MAPPO+ 平均最终评估回报约 -25.11
+
+关键差值：
+- MAPPO 相比 IPPO 平均好约 2.41
+- MAPPO+ 相比 MAPPO 平均好约 2.36
+- MAPPO+ 相比 IPPO 平均好约 4.77
+
+当前已经形成清晰结果层级：
+- IPPO < MAPPO < MAPPO+
+
+9. 硬件与运行环境
+- 已明确推荐环境为 Python 3.12 conda。
+- 已验证 RTX 4060 可正常训练。
+- 已验证 torch 2.10.0+cu128 + cuda 可用。
+- 代码已支持 device=auto 自动选择 cuda。
+
+
+二、当前已经达到的阶段目标
+
+以下目标均已完成：
+
+- 一个能跑的本地项目目录
+- 一个可训练的多智能体协作环境
+- 一个 IPPO baseline
+- 一个 MAPPO baseline
+- 一个 MAPPO+ 增强版
+- 一套日志与训练曲线
+- 一个独立评估脚本
+- 一组多轮对比实验结果
+- 一份项目报告
+- 一套可接手的协作文档体系
+
+当前项目已经不是“能跑起来”的状态，而是“已经具备清晰主结果和三阶段叙事”的状态。
+
+
+三、当前主线的最佳描述
+
+当前项目最适合被描述为：
+
+“一个从 IPPO 到 MAPPO 再到 MAPPO+ 的三阶段多智能体强化学习工程原型。项目不仅完成了 baseline 实现，还在 MAPPO 上加入稳定化增强，并通过统一的三算法对比实验验证了整体演进效果。”
+
+
+四、当前还没有完全做完，或者仍可增强的任务
+
+1. 展示层打磨
+- 还可以进一步压缩并整理报告，使其更像正式提交版。
+- 还可以补一版更短、更适合答辩或面试自述的项目介绍稿。
+- 还可以挑选一张最核心的主图，作为最终展示图。
+
+2. 结果严谨性增强
+- 还可以补更系统的统计说明，例如更明确的标准差讨论。
+- 还可以做更长训练或更多 seeds，但这属于增强项，不是当前缺失项。
+
+3. 工程打磨
+- 还可以再做一次“从零环境安装到训练到评估到画图”的完整复核。
+- 还可以补一个更明确的“最终推荐实验入口”文件或图表索引。
+
+
+五、如果现在停止开发，这个项目还缺什么
+
+如果目标是：
+
+- “交一个可运行、可展示、可接手的小研究工程原型”
+  - 当前已经达标
+
+- “做成更像正式研究复现或更强论文实验”
+  - 还缺更严格统计
+  - 还缺更丰富实验矩阵
+  - 还缺更多环境泛化验证
+
+
+六、建议优先级
+
+如果还继续推进，建议顺序如下：
+
+1. 先整理最终展示材料
+- 固定主结果为三阶段实验
+- 固定主叙事为 IPPO -> MAPPO -> MAPPO+
+
+2. 再增强结果表达
+- 补更紧凑的图表说明
+- 补更稳妥的结论话术
+
+3. 最后才考虑继续扩实验
+- 更长训练
+- 更多 seeds
+- 更多环境
+
+
+七、当前最适合对外表述的结论
+
+建议对外这样描述：
+
+“该项目已完成一个可运行的多智能体强化学习工程原型，实现了 IPPO、MAPPO 和 MAPPO+ 三条主线，并在 simple_spread_v3 风格协作环境中完成了统一对比实验。当前主结果来自 300 updates、5 seeds 的三算法实验，在该设置下三者形成了 IPPO < MAPPO < MAPPO+ 的清晰层级，说明 centralized critic 以及进一步的稳定化工程增强都能够带来可观收益。”
+
+
+八、关于 .idea 的说明
+
+- 当前你已经明确说明 .idea 可以自由使用。
+- 因此后续如果为了 IDE 运行配置、解释器路径、实验启动便利或协作需要，我可以直接使用和调整它。
+- 当前阶段没有主动改 .idea，不影响主线功能和实验结果。
+
+
+九、结论
+
+当前项目已经从“baseline 可用”升级为“主结果清晰、叙事完整、可交付、可接手”的版本。
+剩余工作主要集中在展示打磨和严谨性增强，而不是补核心功能。

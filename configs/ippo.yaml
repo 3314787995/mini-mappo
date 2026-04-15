@@ -1,0 +1,5 @@
+base_config: configs/default.yaml
+
+algorithm:
+  name: ippo
+  critic_input: obs

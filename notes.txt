@@ -1,0 +1,126 @@
+[Day 1-2] Current status
+- Built the project skeleton and collaboration docs.
+- Locked the main environment to simple_spread_v3 style cooperative navigation.
+- Defined the core tensor convention: obs [N, obs_dim], rollout [T, N, ...], state [state_dim].
+- Verified smoke runs for both IPPO and MAPPO in a Python 3.12 conda environment.
+- Switched PyTorch from CPU build to CUDA build and verified RTX 4060 training path.
+- Added per-run output directories and a multi-seed experiment runner.
+
+Most important bug / risk
+- Python 3.13 is not the target runtime. Use a Python 3.12 conda environment before installing RL dependencies.
+
+Changes made
+- Added configs, algorithms, env wrapper, runners, utils, report, README, and handoff docs.
+- Chose shared actor + IPPO/MAPPO critic switch as the minimum viable architecture.
+- Split dependency installation into `requirements.txt`, `requirements-cpu.txt`, and `requirements-gpu-cu128.txt`.
+
+Current experiment takeaway
+- At this stage the goal was to get the baseline pipeline working end to end.
+
+Unresolved items
+- Formal baseline experiments were not complete yet.
+
+Next first task
+- Run IPPO and MAPPO experiments with multiple seeds.
+
+[Baseline stage]
+- Completed baseline comparison rounds:
+  - `ippo_vs_mappo_v1`
+  - `ippo_vs_mappo_v2_100u`
+  - `ippo_vs_mappo_v3_100u_5s`
+  - `ippo_vs_mappo_v4_200u_3s`
+  - `ippo_vs_mappo_v5_200u_5s`
+- Added `aggregate_summary.csv` export for experiment directories.
+
+Most important bug / risk
+- Small-seed conclusions can be misleading; multi-seed aggregation is necessary.
+
+Changes made
+- Added aggregate summary generation to `run_experiments.py`.
+- Updated README, HANDOFF, and report with the stronger `v5` result.
+
+Current experiment takeaway
+- By `v5`, MAPPO had become the stronger baseline:
+  - `IPPO` mean final eval return about `-30.78`
+  - `MAPPO` mean final eval return about `-26.86`
+
+Unresolved items
+- The project still looked like a two-baseline comparison and felt a bit thin as a research engineering story.
+
+Next first task
+- Add one stronger engineered variant on top of MAPPO.
+
+[MAPPO+ stage]
+- Added `MAPPO+` as an enhanced variant on top of MAPPO.
+- Implemented:
+  - orthogonal initialization
+  - linear learning-rate annealing
+  - value normalization
+- Added `configs/mappo_plus.yaml`.
+- Extended checkpoint save/load to include `value_norm_state`.
+- Extended `run_experiments.py` to support `mappo_plus`.
+
+Most important bug / risk
+- Value normalization must affect critic targets only; if used inconsistently it can break GAE/value scale alignment.
+
+Changes made
+- Updated `models/mlp.py`, `algorithms/actor.py`, `algorithms/critic.py`.
+- Added `utils/value_norm.py`.
+- Added `algorithms/mappo_plus.py`.
+- Updated `algorithms/ippo.py` to host the new stabilization features in a config-controlled way.
+- Updated `train.py`, `evaluate.py`, and `utils/checkpoint.py`.
+
+Current experiment takeaway
+- `MAPPO+` can train and evaluate correctly.
+
+Unresolved items
+- Needed validation that `MAPPO+` is actually better than `MAPPO`, not just different.
+
+Next first task
+- Run a pilot `MAPPO vs MAPPO+` experiment.
+
+[Pilot stage]
+- Completed `mappo_vs_mappo_plus_pilot_100u_2s`.
+- Pilot aggregate result:
+  - `MAPPO` mean final eval return about `-28.88`
+  - `MAPPO+` mean final eval return about `-25.66`
+- This confirmed the enhancement direction was promising enough for a full formal run.
+
+Most important bug / risk
+- Pilot size is too small to serve as the final headline result.
+
+Changes made
+- No code rewrite was needed after the pilot; the implementation was stable enough to proceed.
+
+Current experiment takeaway
+- `MAPPO+` is directionally better than `MAPPO`.
+
+Unresolved items
+- The final project still needed a single, stronger main experiment.
+
+Next first task
+- Run the formal three-way experiment.
+
+[Three-stage main result]
+- Completed `ippo_vs_mappo_vs_mappo_plus_v1_300u_5s`.
+- This is now the primary headline result of the repository.
+
+Main aggregate result
+- `IPPO`: mean final eval return about `-29.88`, std about `1.69`
+- `MAPPO`: mean final eval return about `-27.47`, std about `4.04`
+- `MAPPO+`: mean final eval return about `-25.11`, std about `2.24`
+
+Key interpretation
+- `MAPPO` beats `IPPO` by about `2.41`
+- `MAPPO+` beats `MAPPO` by about `2.36`
+- `MAPPO+` beats `IPPO` by about `4.77`
+- The project now has a clean three-stage story: `IPPO < MAPPO < MAPPO+`
+
+Changes made
+- Updated README, HANDOFF, report, and project status to make the three-stage experiment the main result.
+
+Unresolved items
+- Further polishing is now mostly about presentation and stronger statistical discussion, not core implementation.
+
+Next first task
+- If continuing, refine the final report and presentation materials around the new main result.

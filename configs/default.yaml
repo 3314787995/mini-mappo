@@ -1,0 +1,52 @@
+seed: 42
+device: auto
+
+env:
+  name: simple_spread_v3
+  n_agents: 3
+  local_ratio: 0.5
+  max_cycles: 25
+  continuous_actions: false
+  render_mode: null
+
+model:
+  hidden_sizes: [128, 128]
+  activation: tanh
+  orthogonal_init: false
+  actor_head_gain: 1.0
+  critic_head_gain: 1.0
+
+train:
+  total_updates: 50
+  rollout_length: 256
+  update_epochs: 4
+  minibatch_size: 256
+  gamma: 0.99
+  gae_lambda: 0.95
+  clip_coef: 0.2
+  entropy_coef: 0.01
+  value_coef: 0.5
+  actor_lr: 0.0003
+  critic_lr: 0.0003
+  lr_anneal: none
+  use_value_normalization: false
+  max_grad_norm: 0.5
+  log_interval: 1
+  checkpoint_interval: 10
+  eval_interval: 10
+  eval_episodes: 5
+
+eval:
+  episodes: 10
+  success_return_threshold: null
+
+paths:
+  run_root_dir: outputs/runs
+  experiment_dir: outputs/experiments
+  log_dir: outputs/logs
+  curve_dir: outputs/curves
+  checkpoint_dir: outputs/checkpoints
+
+algorithm:
+  name: ippo
+  critic_input: obs

@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+.idea/
+outputs/checkpoints/*
+!outputs/checkpoints/.gitkeep
+outputs/curves/*
+!outputs/curves/.gitkeep
+outputs/logs/*
+!outputs/logs/.gitkeep
+outputs/runs/*
+!outputs/runs/.gitkeep
+outputs/experiments/*
+!outputs/experiments/.gitkeep

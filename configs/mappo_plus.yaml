@@ -1,0 +1,14 @@
+base_config: configs/default.yaml
+
+algorithm:
+  name: mappo_plus
+  critic_input: state
+
+model:
+  orthogonal_init: true
+  actor_head_gain: 0.01
+  critic_head_gain: 1.0
+
+train:
+  lr_anneal: linear
+  use_value_normalization: true

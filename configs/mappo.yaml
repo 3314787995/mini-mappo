@@ -1,0 +1,5 @@
+base_config: configs/default.yaml
+
+algorithm:
+  name: mappo
+  critic_input: state
